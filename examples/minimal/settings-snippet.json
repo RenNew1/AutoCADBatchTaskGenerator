@@ -1,0 +1,11 @@
+{
+  "_comment": "Merge these keys into config/settings.json or use --set on the CLI",
+  "input_dir": "D:/batch/input",
+  "output_dir": "D:/batch/output",
+  "backup_dir": "D:/batch/backup",
+  "max_workers": 2,
+  "timeout_seconds": 300,
+  "resume": true,
+  "backup_enabled": true,
+  "script_encoding": "utf-8"
+}

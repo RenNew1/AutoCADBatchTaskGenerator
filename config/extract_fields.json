@@ -1,0 +1,7 @@
+{
+  "_comment": "Module 8 data extraction (read-only). META_TAGS=drawing-level titleblock attributes; COUNT_ENTITIES=entity types to tally; DETAIL_BLOCK/DETAIL_TAGS=detail schedule (e.g. door/window or equipment table).",
+  "META_TAGS": ["图号", "图名", "比例", "设计人", "日期"],
+  "COUNT_ENTITIES": ["INSERT", "LINE", "LWPOLYLINE", "TEXT", "MTEXT", "DIMENSION"],
+  "DETAIL_BLOCK": "*门窗*",
+  "DETAIL_TAGS": ["编号", "宽度", "高度", "数量", "备注"]
+}

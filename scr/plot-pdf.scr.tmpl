@@ -1,0 +1,25 @@
+; Base SCR template for single-layout PDF plotting (Module 1 reference)
+; Placeholders {LAYOUT} {DEVICE} {PAPER} {CTB} {OUTPUT_PDF} are replaced by the orchestrator or manually.
+; Note: the -PLOT prompt-response order varies slightly by AutoCAD version; if errors occur, fine-tune per the console echo.
+FILEDIA
+0
+BACKGROUNDPLOT
+0
+._-PLOT
+Y
+{LAYOUT}
+{DEVICE}
+{PAPER}
+Millimeters
+Landscape
+N
+Layout
+Fit
+0.0,0.0
+Y
+{CTB}
+Y
+As displayed
+{OUTPUT_PDF}
+N
+Y

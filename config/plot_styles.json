@@ -1,0 +1,12 @@
+{
+  "_comment": "Module 1 batch plot / PDF export config. MONO=true uses the monochrome plot style table. The titleblock attribute matched by NAME_TAG is used to name the PDF.",
+  "DEVICE": "DWG To PDF.pc3",
+  "CTB_COLOR": "acad.ctb",
+  "CTB_MONO": "monochrome.ctb",
+  "MONO": true,
+  "PAPER": "",
+  "FIT": true,
+  "ORIENT": "_Landscape",
+  "PLOT_AREA": "_Extents",
+  "NAME_TAG": "图号"
+}

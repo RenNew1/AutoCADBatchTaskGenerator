@@ -1,0 +1,11 @@
+{
+  "_comment": "Module 6 text replacement. MATCH per RULES item: substr (substring) / exact (whole match) / wild (wildcard). STYLE/HEIGHT/COLOR unify formatting; empty/0 means no change. SPACE: all/model/paper.",
+  "RULES": [
+    { "FIND": "未命名", "REPLACE": "待定", "MATCH": "substr" },
+    { "FIND": "旧公司名称", "REPLACE": "新公司名称", "MATCH": "substr" }
+  ],
+  "STYLE": "",
+  "HEIGHT": 0,
+  "COLOR": 0,
+  "SPACE": "all"
+}

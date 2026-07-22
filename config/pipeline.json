@@ -1,0 +1,36 @@
+{
+  "_comment": "Module 10 automation pipeline. STEPS toggles each step on/off (all on by default). Remaining keys are the parameters each step needs (same names as m03/m04/m06/m09). CHECK holds compliance validation items.",
+  "STEPS": { "CLEANUP": true, "REPAIR": true, "LAYER": true, "TEXT": false, "CHECK": true },
+
+  "AUDIT": true,
+  "PURGE_ALL": true,
+  "PURGE_ROUNDS": 2,
+  "PURGE_REGAPPS": true,
+  "BIND_XREFS": false,
+
+  "LINFILE": "acad.lin",
+  "PURGE_EMPTY": true,
+  "MAP": [
+    { "FROM": "*墙*", "TO": "A-WALL", "COLOR": 7, "LINEWEIGHT": 0.35, "LINETYPE": "Continuous" }
+  ],
+  "FREEZE": [],
+  "LOCK": [],
+  "OFF": [],
+
+  "RULES": [],
+  "STYLE": "",
+  "HEIGHT": 0,
+  "COLOR": 0,
+  "SPACE": "all",
+
+  "DELETE_LAYOUTS": [],
+  "DELETE_EMPTY_LAYOUTS": false,
+  "PURGE_STYLES": true,
+  "VARS": { "LTSCALE": 1.0, "PSLTSCALE": 1, "MSLTSCALE": 1 },
+
+  "CHECK": {
+    "REQUIRED_LAYERS": ["A-WALL", "A-GRID", "0"],
+    "FORBID_LAYERS": ["*TEMP*", "*废弃*"],
+    "INSUNITS": 4
+  }
+}

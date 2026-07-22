@@ -1,0 +1,14 @@
+{
+  "_comment": "Module 5 titleblock attribute backfill (keys are lowercase, read by Python-side titleblock_data.py). data_source can be Excel/CSV; if empty, only global_fields is used. key_column matches data rows by filename (without extension).",
+  "data_source": "",
+  "key_column": "文件名",
+  "match_by": "filename",
+  "block_filter": "*",
+  "blank_overwrite": false,
+  "global_fields": {
+    "项目名称": "示例工程项目",
+    "审核人": "张三",
+    "日期": "2026-07-22"
+  },
+  "columns": ["图号", "图名", "版本", "设计人", "日期"]
+}

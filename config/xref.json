@@ -1,0 +1,8 @@
+{
+  "_comment": "Module 7 external references (xrefs). ACTION: reload/bind/detach/unload/path. PATH_MAP is only used when ACTION=path.",
+  "ACTION": "reload",
+  "NAME_FILTER": "*",
+  "PATH_MAP": [
+    { "NAME": "*", "NEWPATH": "" }
+  ]
+}

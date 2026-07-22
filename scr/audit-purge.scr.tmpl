@@ -1,0 +1,17 @@
+; Base SCR template for repair + cleanup (lightweight pure-SCR version of Module 3)
+; AUDIT repair -> multiple full PURGE rounds -> purge registered application (regapp) IDs
+._AUDIT
+Y
+._-PURGE
+All
+*
+N
+._-PURGE
+All
+*
+N
+._-PURGE
+Regapps
+*
+N
+._QSAVE

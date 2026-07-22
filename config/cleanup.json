@@ -1,0 +1,11 @@
+{
+  "_comment": "Module 9 layout / style cleanup. DELETE_LAYOUTS=delete layouts by wildcard; DELETE_EMPTY_LAYOUTS=delete empty layouts; VARS=unify system variables.",
+  "DELETE_LAYOUTS": [],
+  "DELETE_EMPTY_LAYOUTS": false,
+  "PURGE_STYLES": true,
+  "VARS": {
+    "LTSCALE": 1.0,
+    "PSLTSCALE": 1,
+    "MSLTSCALE": 1
+  }
+}

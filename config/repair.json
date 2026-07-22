@@ -1,0 +1,8 @@
+{
+  "_comment": "Module 3 repair and cleanup. When BIND_XREFS=true, batch-bind external references (xrefs).",
+  "AUDIT": true,
+  "PURGE_ALL": true,
+  "PURGE_ROUNDS": 3,
+  "PURGE_REGAPPS": true,
+  "BIND_XREFS": false
+}

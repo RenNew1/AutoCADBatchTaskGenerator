@@ -1,0 +1,17 @@
+{
+  "accoreconsole_path": "",
+  "input_dir": "input",
+  "output_dir": "output",
+  "backup_dir": "backup",
+  "log_dir": "log",
+  "recursive": true,
+  "backup_enabled": true,
+  "overwrite_source": false,
+  "timeout_seconds": 600,
+  "max_workers": 1,
+  "resume": true,
+  "min_acad_version": 2014,
+  "product": "",
+  "language": "",
+  "script_encoding": "utf-8"
+}

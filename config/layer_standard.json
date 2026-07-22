@@ -1,0 +1,14 @@
+{
+  "_comment": "Module 4 layer standardization. Each MAP item: FROM=source layer wildcard, TO=standard name, COLOR=ACI, LINEWEIGHT=mm, LINETYPE=linetype name.",
+  "LINFILE": "acad.lin",
+  "PURGE_EMPTY": true,
+  "MAP": [
+    { "FROM": "*墙*",   "TO": "A-WALL",   "COLOR": 7, "LINEWEIGHT": 0.35, "LINETYPE": "Continuous" },
+    { "FROM": "*轴*",   "TO": "A-GRID",   "COLOR": 1, "LINEWEIGHT": 0.13, "LINETYPE": "CENTER" },
+    { "FROM": "*标注*", "TO": "A-DIM",    "COLOR": 3, "LINEWEIGHT": 0.13, "LINETYPE": "Continuous" },
+    { "FROM": "*文字*", "TO": "A-TEXT",   "COLOR": 4, "LINEWEIGHT": 0.13, "LINETYPE": "Continuous" }
+  ],
+  "FREEZE": [],
+  "LOCK": ["A-GRID"],
+  "OFF": []
+}
