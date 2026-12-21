@@ -11,4 +11,8 @@ The top-level orchestrator (this Python package) is responsible for:
 See acbatch.modules for the list of modules.
 """
 
+# Single source of truth for the release version.
+# When bumping: update this value, then the installer strings
+# (installer/build_installer.ps1 $Version, installer/AutoCADBatchTaskGenerator.iss
+# MyAppVersion) and CHANGELOG.md in the same commit; CI checks they stay in sync.
 __version__ = "0.1.0"
