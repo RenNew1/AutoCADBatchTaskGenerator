@@ -7,6 +7,7 @@ Flow (for each drawing):
 Supports concurrency (one independent accoreconsole process per file),
 per-file error isolation, and resume from checkpoint.
 """
+
 from __future__ import annotations
 
 import time
@@ -23,8 +24,14 @@ from .status import parse_acb_status
 
 
 class Orchestrator:
-    def __init__(self, cfg: Config, module: Module, extra_params: dict[str, Any] | None = None,
-                 log_handlers: list | None = None, cancel_event=None):
+    def __init__(
+        self,
+        cfg: Config,
+        module: Module,
+        extra_params: dict[str, Any] | None = None,
+        log_handlers: list | None = None,
+        cancel_event=None,
+    ):
         self.cfg = cfg
         self.module = module
         self.extra_params = extra_params or {}
@@ -40,7 +47,8 @@ class Orchestrator:
         ver = accore.detect_version(self.exe)
         if ver is not None and ver < cfg.min_acad_version:
             raise RuntimeError(
-                f"accoreconsole version {ver} is below the minimum required {cfg.min_acad_version} (hard requirement, doc 4.1)."
+                f"accoreconsole version {ver} is below the minimum required "
+                f"{cfg.min_acad_version} (hard requirement, doc 4.1)."
             )
 
         self.common_lsp = cfg.script_dir / "acb-common.lsp"

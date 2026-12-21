@@ -1,4 +1,5 @@
 """PyInstaller entry: CLI with console."""
+
 import sys
 
 from acbatch.cli import main

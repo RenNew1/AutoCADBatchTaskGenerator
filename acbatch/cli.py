@@ -8,11 +8,11 @@ Usage examples:
   python -m acbatch run m02 --set input_dir=D:/dwgs --dry-run
   python -m acbatch reset m01                  # clear module 1's resume records
 """
+
 from __future__ import annotations
 
 import argparse
 import sys
-from pathlib import Path
 
 from . import accore, modules
 from .config import load_config
@@ -70,6 +70,7 @@ def cmd_run(args: argparse.Namespace) -> int:
 
 def cmd_gui(args: argparse.Namespace) -> int:
     from . import gui
+
     gui.main()
     return 0
 
@@ -88,8 +89,13 @@ def build_parser() -> argparse.ArgumentParser:
         description="AutoCAD Batch Task Generator (AccoreConsole + AutoLISP + SCR)",
     )
     p.add_argument("-c", "--config", default=None, help="path to settings.json")
-    p.add_argument("--set", action="append", default=[], metavar="key=value",
-                   help="override a config item; may be given multiple times")
+    p.add_argument(
+        "--set",
+        action="append",
+        default=[],
+        metavar="key=value",
+        help="override a config item; may be given multiple times",
+    )
 
     sub = p.add_subparsers(dest="cmd", required=True)
 

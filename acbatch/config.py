@@ -7,14 +7,15 @@ Module-specific configuration (plot styles / layer standards / field mapping /
 pipeline) is stored separately under config/ and read by each module on demand;
 this file only handles global run parameters.
 """
+
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass, field, asdict
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
-from .paths import get_data_root, get_project_root, get_resource_root
+from .paths import get_data_root, get_resource_root
 
 RESOURCE_ROOT = get_resource_root()
 DATA_ROOT = get_data_root()

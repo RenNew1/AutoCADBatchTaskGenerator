@@ -1,4 +1,5 @@
 """Parse ACB-STATUS markers from accoreconsole combined output."""
+
 from __future__ import annotations
 
 import re

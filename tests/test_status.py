@@ -1,4 +1,5 @@
 """Tests for accoreconsole status marker parsing."""
+
 from __future__ import annotations
 
 from acbatch.status import parse_acb_status

@@ -16,6 +16,7 @@ options and language are remembered.
 Module business parameters still live in config/<module>.json (open them with
 the "Edit module config" button).
 """
+
 from __future__ import annotations
 
 import json
@@ -23,9 +24,8 @@ import logging
 import os
 import queue
 import threading
-from pathlib import Path
-
 import tkinter as tk
+from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
 from . import accore, modules
@@ -81,9 +81,13 @@ TR: dict[str, dict[str, str]] = {
         "doctor_exe": "accoreconsole: {exe}",
         "doctor_ver": "Detected version: {ver}",
         "doctor_dir": "{name} folder: {path}  {ok}",
-        "d_input": "Input", "d_output": "Output", "d_backup": "Backup",
+        "d_input": "Input",
+        "d_output": "Output",
+        "d_backup": "Backup",
         "reset_done": "Cleared resume state for module {mid}.",
-        "mode_modify": "modify", "mode_readonly": "read-only", "mode_convert": "convert",
+        "mode_modify": "modify",
+        "mode_readonly": "read-only",
+        "mode_convert": "convert",
         "mod_m01": "Batch print / export PDF",
         "mod_m02": "Batch DWG version convert",
         "mod_m03": "Batch repair & purge",
@@ -134,9 +138,13 @@ TR: dict[str, dict[str, str]] = {
         "doctor_exe": "accoreconsole：{exe}",
         "doctor_ver": "推断版本：{ver}",
         "doctor_dir": "{name}目录：{path}  {ok}",
-        "d_input": "输入", "d_output": "输出", "d_backup": "备份",
+        "d_input": "输入",
+        "d_output": "输出",
+        "d_backup": "备份",
         "reset_done": "已清除模块 {mid} 的断点续跑记录。",
-        "mode_modify": "修改", "mode_readonly": "只读", "mode_convert": "转换",
+        "mode_modify": "修改",
+        "mode_readonly": "只读",
+        "mode_convert": "转换",
         "mod_m01": "批量打印 / 导出 PDF",
         "mod_m02": "DWG 版本批量转换",
         "mod_m03": "批量修复与清理",
@@ -187,9 +195,13 @@ TR: dict[str, dict[str, str]] = {
         "doctor_exe": "accoreconsole：{exe}",
         "doctor_ver": "推定バージョン：{ver}",
         "doctor_dir": "{name}フォルダー：{path}  {ok}",
-        "d_input": "入力", "d_output": "出力", "d_backup": "バックアップ",
+        "d_input": "入力",
+        "d_output": "出力",
+        "d_backup": "バックアップ",
         "reset_done": "モジュール {mid} の再開記録をクリアしました。",
-        "mode_modify": "変更", "mode_readonly": "読み取り専用", "mode_convert": "変換",
+        "mode_modify": "変更",
+        "mode_readonly": "読み取り専用",
+        "mode_convert": "変換",
         "mod_m01": "一括印刷 / PDF 出力",
         "mod_m02": "DWG バージョン一括変換",
         "mod_m03": "一括修復とクリーンアップ",
@@ -240,9 +252,13 @@ TR: dict[str, dict[str, str]] = {
         "doctor_exe": "accoreconsole: {exe}",
         "doctor_ver": "감지된 버전: {ver}",
         "doctor_dir": "{name} 폴더: {path}  {ok}",
-        "d_input": "입력", "d_output": "출력", "d_backup": "백업",
+        "d_input": "입력",
+        "d_output": "출력",
+        "d_backup": "백업",
         "reset_done": "모듈 {mid} 의 이어서 실행 기록을 지웠습니다.",
-        "mode_modify": "수정", "mode_readonly": "읽기 전용", "mode_convert": "변환",
+        "mode_modify": "수정",
+        "mode_readonly": "읽기 전용",
+        "mode_convert": "변환",
         "mod_m01": "일괄 인쇄 / PDF 내보내기",
         "mod_m02": "DWG 버전 일괄 변환",
         "mod_m03": "일괄 복구 및 정리",
@@ -378,8 +394,9 @@ class App:
         self.lbl_lang.grid(row=row, column=0, sticky="w", **pad)
         self._reg(self.lbl_lang, "lang")
         self.lang_var = tk.StringVar(value="English")
-        self.lang_cb = ttk.Combobox(frm, textvariable=self.lang_var, state="readonly",
-                                    values=[name for _, name in LANGS], width=12)
+        self.lang_cb = ttk.Combobox(
+            frm, textvariable=self.lang_var, state="readonly", values=[name for _, name in LANGS], width=12
+        )
         self.lang_cb.grid(row=row, column=2, sticky="e", **pad)
         self.lang_cb.bind("<<ComboboxSelected>>", lambda e: self._on_lang())
         row += 1
@@ -395,9 +412,9 @@ class App:
         row += 1
 
         self.desc_var = tk.StringVar()
-        ttk.Label(frm, textvariable=self.desc_var, foreground="#555",
-                  wraplength=780, justify="left").grid(
-            row=row, column=0, columnspan=3, sticky="w", padx=6)
+        ttk.Label(frm, textvariable=self.desc_var, foreground="#555", wraplength=780, justify="left").grid(
+            row=row, column=0, columnspan=3, sticky="w", padx=6
+        )
         row += 1
 
         # Folder pickers (interactive, per run)
@@ -429,14 +446,16 @@ class App:
         self.lbl_workers.grid(row=1, column=0, sticky="e", padx=6, pady=4)
         self._reg(self.lbl_workers, "workers")
         self.workers = tk.IntVar(value=1)
-        ttk.Spinbox(self.opt_frame, from_=1, to=32, width=6,
-                    textvariable=self.workers).grid(row=1, column=1, sticky="w")
+        ttk.Spinbox(self.opt_frame, from_=1, to=32, width=6, textvariable=self.workers).grid(
+            row=1, column=1, sticky="w"
+        )
         self.lbl_timeout = ttk.Label(self.opt_frame)
         self.lbl_timeout.grid(row=1, column=2, sticky="e", padx=6)
         self._reg(self.lbl_timeout, "timeout")
         self.timeout = tk.IntVar(value=600)
-        ttk.Spinbox(self.opt_frame, from_=30, to=3600, increment=30, width=8,
-                    textvariable=self.timeout).grid(row=1, column=3, sticky="w")
+        ttk.Spinbox(self.opt_frame, from_=30, to=3600, increment=30, width=8, textvariable=self.timeout).grid(
+            row=1, column=3, sticky="w"
+        )
 
         # Buttons
         btns = ttk.Frame(frm)
@@ -448,9 +467,13 @@ class App:
         self.stop_btn = ttk.Button(btns, command=self._on_stop, state="disabled")
         self.stop_btn.pack(side="left", padx=4)
         self._reg(self.stop_btn, "stop")
-        for cmd, key in ((self._on_doctor, "doctor"), (self._on_reset, "reset"),
-                         (self._on_edit_config, "edit_cfg"), (self._on_open_output, "open_out"),
-                         (self._on_help, "help")):
+        for cmd, key in (
+            (self._on_doctor, "doctor"),
+            (self._on_reset, "reset"),
+            (self._on_edit_config, "edit_cfg"),
+            (self._on_open_output, "open_out"),
+            (self._on_help, "help"),
+        ):
             b = ttk.Button(btns, command=cmd)
             b.pack(side="left", padx=4)
             self._reg(b, key)
@@ -460,16 +483,16 @@ class App:
         self.log_frame.grid(row=row, column=0, columnspan=3, sticky="nsew", **pad)
         self._reg(self.log_frame, "log_title")
         frm.rowconfigure(row, weight=1)
-        self.log = tk.Text(self.log_frame, height=16, wrap="none", bg="#1e1e1e",
-                           fg="#d4d4d4", insertbackground="#d4d4d4")
+        self.log = tk.Text(
+            self.log_frame, height=16, wrap="none", bg="#1e1e1e", fg="#d4d4d4", insertbackground="#d4d4d4"
+        )
         yscroll = ttk.Scrollbar(self.log_frame, orient="vertical", command=self.log.yview)
         self.log.configure(yscrollcommand=yscroll.set)
         self.log.pack(side="left", fill="both", expand=True)
         yscroll.pack(side="right", fill="y")
 
         self.status = tk.StringVar()
-        ttk.Label(self.root, textvariable=self.status, relief="sunken",
-                  anchor="w").pack(fill="x", side="bottom")
+        ttk.Label(self.root, textvariable=self.status, relief="sunken", anchor="w").pack(fill="x", side="bottom")
 
         self._populate_modules()
 
@@ -496,7 +519,8 @@ class App:
     def _pick_file(self, var):
         f = filedialog.askopenfilename(
             initialdir=os.path.dirname(var.get()) or "C:/",
-            filetypes=[("accoreconsole", "accoreconsole.exe"), ("Executable", "*.exe")])
+            filetypes=[("accoreconsole", "accoreconsole.exe"), ("Executable", "*.exe")],
+        )
         if f:
             var.set(f)
 
@@ -584,8 +608,7 @@ class App:
                 cfg = load_config(None, overrides)
                 module = modules.get(module_id)
                 handler = _QueueHandler(self.queue)
-                orch = Orchestrator(cfg, module, log_handlers=[handler],
-                                    cancel_event=self.cancel_event)
+                orch = Orchestrator(cfg, module, log_handlers=[handler], cancel_event=self.cancel_event)
                 orch.run(dry_run=dry)
             except Exception as e:  # noqa: BLE001
                 self.queue.put(f"[ERROR] {e}")
@@ -608,8 +631,7 @@ class App:
             self._append(self._t("doctor_ver", ver=accore.detect_version(exe)))
         else:
             self._append(self._t("doctor_notfound"))
-        for dkey, var in (("d_input", self.input_var), ("d_output", self.output_var),
-                          ("d_backup", self.backup_var)):
+        for dkey, var in (("d_input", self.input_var), ("d_output", self.output_var), ("d_backup", self.backup_var)):
             v = var.get().strip()
             ok = "✓" if (v and Path(v).exists()) else "×"
             self._append(self._t("doctor_dir", name=self._t(dkey), path=v or "-", ok=ok))
@@ -718,8 +740,7 @@ class App:
             "timeout": int(self.timeout.get()),
         }
         try:
-            _STATE_FILE.write_text(json.dumps(st, ensure_ascii=False, indent=2),
-                                   encoding="utf-8")
+            _STATE_FILE.write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf-8")
         except Exception:  # noqa: BLE001
             pass
 

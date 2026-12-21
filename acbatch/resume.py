@@ -6,6 +6,7 @@ already-completed tasks are skipped automatically and only new / unprocessed /
 changed drawings are processed. State files are stored per module at
 log/.state/<module>.json.
 """
+
 from __future__ import annotations
 
 import json
@@ -36,9 +37,7 @@ class ResumeState:
         self._done[key] = self.fingerprint(source)
 
     def save(self) -> None:
-        self.file.write_text(
-            json.dumps(self._done, ensure_ascii=False, indent=2), encoding="utf-8"
-        )
+        self.file.write_text(json.dumps(self._done, ensure_ascii=False, indent=2), encoding="utf-8")
 
     def clear(self) -> None:
         self._done = {}

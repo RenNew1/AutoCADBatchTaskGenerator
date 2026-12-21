@@ -1,4 +1,5 @@
 """Tests for accoreconsole output decoding."""
+
 from __future__ import annotations
 
 from acbatch.accore import _decode

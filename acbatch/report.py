@@ -4,6 +4,7 @@ Each run produces a timestamped log summarizing: success count / failure count /
 skip count / list of failed files / elapsed time. Failures are also written to a
 separate error report for traceability.
 """
+
 from __future__ import annotations
 
 import json
@@ -24,7 +25,7 @@ def _ts() -> str:
 @dataclass
 class FileOutcome:
     key: str
-    status: str            # ok / failed / skipped
+    status: str  # ok / failed / skipped
     reason: str = ""
     elapsed: float = 0.0
     output: str = ""
@@ -59,8 +60,7 @@ class RunReport:
 class Reporter:
     """Wraps logging to console + log file, and produces JSON/text reports."""
 
-    def __init__(self, log_dir: Path, module: str,
-                 extra_handlers: list[logging.Handler] | None = None):
+    def __init__(self, log_dir: Path, module: str, extra_handlers: list[logging.Handler] | None = None):
         self.log_dir = log_dir
         self.module = module
         self.tag = _now_tag()
@@ -75,21 +75,21 @@ class Reporter:
         self.logger.handlers.clear()
         self.logger.propagate = False
 
-        fmt = logging.Formatter("%(asctime)s [%(levelname)s] %(message)s",
-                                datefmt="%Y-%m-%d %H:%M:%S")
+        fmt = logging.Formatter("%(asctime)s [%(levelname)s] %(message)s", datefmt="%Y-%m-%d %H:%M:%S")
         fh = logging.FileHandler(self.log_file, encoding="utf-8")
         fh.setFormatter(fmt)
         self.logger.addHandler(fh)
 
         # Console handler: under a GUI (pythonw) sys.stderr may be None, so skip it to avoid errors
         import sys as _sys
+
         if _sys.stderr is not None:
             ch = logging.StreamHandler()
             ch.setFormatter(fmt)
             self.logger.addHandler(ch)
 
         # Extra handlers (e.g. the GUI's queue handler) for real-time streaming of logs
-        for h in (extra_handlers or []):
+        for h in extra_handlers or []:
             if h.formatter is None:
                 h.setFormatter(fmt)
             self.logger.addHandler(h)
@@ -142,9 +142,7 @@ class Reporter:
                 for o in r.outcomes
             ],
         }
-        self.report_json.write_text(
-            json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
-        )
+        self.report_json.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
         # List of failures
         failures = [o for o in r.outcomes if o.status == "failed"]

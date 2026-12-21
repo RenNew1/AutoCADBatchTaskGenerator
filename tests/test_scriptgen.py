@@ -1,4 +1,5 @@
 """Unit tests for LISP parameter serialization and SCR generation."""
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -11,7 +12,7 @@ def test_datum_primitives() -> None:
     assert datum(True) == "T"
     assert datum(False) == "nil"
     assert datum(42) == "42"
-    assert datum("a\"b\\c") == '"a\\"b\\\\c"'
+    assert datum('a"b\\c') == '"a\\"b\\\\c"'
 
 
 def test_datum_dict_uppercases_keys() -> None:

@@ -1,4 +1,5 @@
 """PyInstaller entry: GUI without console."""
+
 import sys
 
 from acbatch.gui import main

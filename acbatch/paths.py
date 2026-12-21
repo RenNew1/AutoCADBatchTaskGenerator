@@ -1,4 +1,5 @@
 """Resolve application roots for development and frozen (PyInstaller) layouts."""
+
 from __future__ import annotations
 
 import sys

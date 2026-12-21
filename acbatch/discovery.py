@@ -3,11 +3,11 @@
 By default, recurse into the target folder and all subfolders (doc 4.2 file
 traversal rules), preserving the original directory hierarchy (mirrored on output).
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
-
 
 DWG_EXT = {".dwg"}
 DXF_EXT = {".dxf"}
@@ -16,8 +16,9 @@ DXF_EXT = {".dxf"}
 @dataclass
 class Job:
     """A single drawing-processing task."""
-    source: Path          # Absolute path to the source file
-    rel: Path             # Path relative to input_dir (includes subdirs, used for mirrored output)
+
+    source: Path  # Absolute path to the source file
+    rel: Path  # Path relative to input_dir (includes subdirs, used for mirrored output)
 
     @property
     def key(self) -> str:

@@ -3,6 +3,7 @@
 Backup rules (doc 4.2): automatically store a copy of the original file,
 mirror the original directory hierarchy, and by default leave the source unchanged.
 """
+
 from __future__ import annotations
 
 import shutil
@@ -29,7 +30,8 @@ def mirror_to_output(source: Path, rel: Path, output_dir: Path) -> Path:
 
 
 def output_path_for(rel: Path, output_dir: Path, new_suffix: str | None = None) -> Path:
-    """Compute the output path for rel (optionally with a new suffix, e.g. .pdf / .dxf) and create its parent directory."""
+    """Compute the output path for rel (optionally with a new suffix,
+    e.g. .pdf / .dxf) and create its parent directory."""
     dest = output_dir / rel
     if new_suffix:
         dest = dest.with_suffix(new_suffix)

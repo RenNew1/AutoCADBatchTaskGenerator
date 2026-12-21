@@ -10,7 +10,8 @@ Structure of config/field_mapping.json:
   "data_source": "config/titleblock_data.xlsx",  // may be .xlsx / .csv; if empty, only global_fields is used
   "key_column": "文件名",                          // column name used to match the drawing
   "match_by": "filename",                          // filename = match key_column by filename
-  "block_filter": "*",                             // titleblock block-name wildcard (restrict edits to titleblock blocks)
+  "block_filter": "*",                             // titleblock block-name wildcard
+                                                 // (restrict edits to titleblock blocks)
   "blank_overwrite": false,                         // whether blank values overwrite existing attributes
   "global_fields": {"项目名称": "示例项目", "审核人": "张三"},
   "columns": ["图号", "图名", "版本", "设计人", "日期"]  // attribute-tag columns to backfill
@@ -18,6 +19,7 @@ Structure of config/field_mapping.json:
 
 FIELDS is passed to LISP as a list of string pairs: ((\"图号\" \"A-01\") (\"图名\" \"总平面\") ...)
 """
+
 from __future__ import annotations
 
 import csv

@@ -9,11 +9,11 @@ This module reads all .acbdata files and generates:
     - a detail list (all details merged)
 If openpyxl is not installed, it falls back to CSV output.
 """
+
 from __future__ import annotations
 
 import csv
 from pathlib import Path
-
 
 DATA_EXT = ".acbdata"
 

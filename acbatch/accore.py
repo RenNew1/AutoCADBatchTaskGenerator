@@ -6,13 +6,13 @@ Unified run rules (doc 4.2):
   - A single-file error does not abort the whole task; the caller catches timeouts /
     non-zero exits and records them.
 """
+
 from __future__ import annotations
 
 import re
 import subprocess
 from dataclasses import dataclass
 from pathlib import Path
-
 
 # Probe patterns for common accoreconsole.exe install locations (Windows)
 _PROBE_GLOBS = [
@@ -110,8 +110,8 @@ def run(
     try:
         proc = subprocess.run(
             cmd,
-            capture_output=True,        # Capture raw bytes, decode manually (accoreconsole is UTF-16LE)
-            stdin=subprocess.DEVNULL,   # Key: feed EOF to any trailing interactive prompt to avoid hangs
+            capture_output=True,  # Capture raw bytes, decode manually (accoreconsole is UTF-16LE)
+            stdin=subprocess.DEVNULL,  # Key: feed EOF to any trailing interactive prompt to avoid hangs
             timeout=timeout,
             # Silent, background: do not create a new console window
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
