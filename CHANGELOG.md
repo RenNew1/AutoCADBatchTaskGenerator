@@ -16,7 +16,7 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/).
 - `acbatch/status.py` — testable `parse_acb_status` helper.
 - `examples/m05-sample.csv` and `examples/minimal/`.
 
-## [0.1.0] - 2025 (initial public history)
+## [0.1.0] - 2026-12-09
 
 ### Added
 

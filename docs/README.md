@@ -13,7 +13,7 @@ building a headless AutoCAD batch tool (Python orchestrator + AutoLISP + accorec
 | Learn *how we built it* (case study) | [CASE_STUDY.md](CASE_STUDY.md) |
 | Add an 11th module | [ADDING_A_MODULE.md](ADDING_A_MODULE.md) |
 | Test without guessing | [TESTING.md](TESTING.md) |
-| Know what to deliver to a customer | [DELIVERABLES.md](DELIVERABLES.md) · [requirements/SPEC_SUMMARY.md](requirements/SPEC_SUMMARY.md) |
+| Understand run outputs and reports | [DELIVERABLES.md](DELIVERABLES.md) · [requirements/SPEC_SUMMARY.md](requirements/SPEC_SUMMARY.md) |
 | Package or distribute | [PACKAGING.md](PACKAGING.md) |
 | Contribute / security | [../CONTRIBUTING.md](../CONTRIBUTING.md) · [../SECURITY.md](../SECURITY.md) |
 | Translate the GUI | [I18N.md](I18N.md) |

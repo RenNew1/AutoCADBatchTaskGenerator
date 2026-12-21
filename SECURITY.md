@@ -22,7 +22,6 @@ Main risks are **data loss** and **unsafe paths**, not remote exploitation.
 ## Secrets
 
 - No API keys are required for core operation.
-- Optional `ANTHROPIC_API_KEY` applies only if you use separate image/vision tooling — not part of this repo’s default CLI.
 - Never commit `.env`, customer paths in `.gui_state.json`, or license files.
 
 ## Dependencies

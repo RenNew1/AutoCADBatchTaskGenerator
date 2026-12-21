@@ -1,11 +1,11 @@
-# Deliverables
+# Output reference
 
-What a customer or internal stakeholder receives from a batch run.
+What a batch run produces, where files land, and how to read the reports.
 
 ## Repository layout (operational)
 
-| Path | Deliverable type |
-|------|------------------|
+| Path | Content |
+|------|---------|
 | `output/` | Processed DWG copies, PDFs, `.acbdata`, compliance text |
 | `output/_reports/` | m08 aggregated Excel/CSV |
 | `backup/` | Timestamped copies of originals (when backup enabled) |
@@ -44,18 +44,18 @@ Use this file for dashboards or sign-off (“N drawings OK, M failed”).
 | m08 | `.acbdata` per drawing + `_reports` workbook |
 | m10 | Above + `<drawing>.compliance.txt` |
 
-## Delivery package suggestion
+## Sharing results with your team
 
-Zip for customer handoff:
+Suggested zip when handing results to a reviewer or downstream team:
 
 1. `output/` (results)
 2. `log/<module>_<timestamp>.report.json`
 3. `log/<module>_<timestamp>.errors.log` (if any failures)
-4. Optional: `backup/` if contract requires proof of preservation
+4. Optional: `backup/` if you need proof of preservation
 
 Exclude `log/.run/` and `.state/` unless the recipient must replay scripts.
 
-## Documentation delivered with software
+## Documentation shipped with the software
 
 - [HELP.md](../HELP.md) — operators
 - [CONFIG_GUIDE.md](CONFIG_GUIDE.md) — administrators

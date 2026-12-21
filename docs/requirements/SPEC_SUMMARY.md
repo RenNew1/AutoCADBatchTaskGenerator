@@ -1,7 +1,7 @@
-# Requirements summary (TOP-10 → modules)
+# Requirements overview (TOP-10 → modules)
 
-Condensed from the original customer specification document (“AutoCAD 批处理功能客户需求、
-开发清单及技术实现方案”). Full rebuild detail is in [DEVELOPMENT.md](../../DEVELOPMENT.md).
+Condensed from the original internal requirements specification for enterprise AutoCAD
+batch processing. Full rebuild detail is in [DEVELOPMENT.md](../../DEVELOPMENT.md).
 
 ## Non-functional requirements
 

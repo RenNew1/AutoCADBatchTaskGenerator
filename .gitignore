@@ -28,7 +28,10 @@ input/*
 ErrorReports/
 *.err
 plot.log
+
+# AI 助手本地工作目录
 .claude/
+article-writer/
 
 # GUI 记忆的上次目录/选项
 config/.gui_state.json
