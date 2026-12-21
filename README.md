@@ -1,5 +1,12 @@
 # AutoCAD 批处理任务生成器 (AutoCAD Batch Task Generator)
 
+[![CI](https://github.com/RenNew1/AutoCADBatchTaskGenerator/actions/workflows/ci.yml/badge.svg)](https://github.com/RenNew1/AutoCADBatchTaskGenerator/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
+[![AutoCAD 2014+](https://img.shields.io/badge/AutoCAD-2014%2B-red.svg)](https://www.autodesk.com/)
+
+![GUI 界面](docs/images/gui-en.png)
+
 基于 **AccoreConsole + AutoLISP + SCR** 的无人值守 CAD 图纸批处理框架。
 全程后台静默运行、不弹出 CAD 窗口，支持高并发、断点续跑、单文件异常隔离、
 原文件零改动与自动备份，实现文档所述 10 大批处理功能。
@@ -161,7 +168,7 @@ python -m acbatch reset m03            # 清除模块3断点续跑记录，全�
 
 ## 10. 许可与来源
 
-依据《AutoCAD 批处理功能客户需求、开发清单及技术实现方案文档》实现；需求摘要见
+面向工程企业图纸批处理场景实现；需求概览见
 [docs/requirements/SPEC_SUMMARY.md](docs/requirements/SPEC_SUMMARY.md)。
 
 源代码以 [MIT](LICENSE) 许可发布。贡献与安全说明见 [CONTRIBUTING.md](CONTRIBUTING.md)、
