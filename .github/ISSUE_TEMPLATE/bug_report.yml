@@ -1,0 +1,53 @@
+name: Bug report
+description: Something failed or behaved unexpectedly during a batch run.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please check [docs/TROUBLESHOOTING.md](../blob/main/docs/TROUBLESHOOTING.md) first —
+        many version-specific quirks are already documented there.
+  - type: input
+    id: acad-version
+    attributes:
+      label: AutoCAD version
+      description: Output of `python -m acbatch doctor` (or the year release, e.g. 2027).
+      placeholder: "AutoCAD 2027 accoreconsole"
+    validations:
+      required: true
+  - type: input
+    id: module
+    attributes:
+      label: Module
+      description: Which module were you running (m01–m10), GUI or CLI?
+      placeholder: "m01 via GUI"
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Expected behavior vs. actual behavior, and steps to reproduce.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: |
+        Attach or paste excerpts from `log/<module>_<timestamp>.log`, `.errors.log`,
+        and `log/lisp/<module>/` if available. Remove customer names/paths before posting.
+      render: text
+  - type: input
+    id: environment
+    attributes:
+      label: Windows / Python version
+      placeholder: "Windows 10 22H2 / Python 3.12 (or frozen exe 0.1.0)"
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I ran `doctor` and the environment check passed.
+        - label: I searched existing issues and TROUBLESHOOTING.md.
+        - label: Logs contain no confidential customer data.
